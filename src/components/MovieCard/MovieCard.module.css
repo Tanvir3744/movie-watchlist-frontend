@@ -1,0 +1,178 @@
+/* Colours: light theme by default, dark theme when <html> has the "dark" class */
+.card {
+  --card-ink: #141416;
+  --card-muted: #5c5c64;
+  --card-brass: #a67524;
+  --card-border: rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+:global(.dark) .card {
+  --card-ink: #f5f3ee;
+  --card-muted: #a1a1aa;
+  --card-brass: #e2b466;
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Shared button reset */
+.posterButton,
+.saveButton,
+.infoButton {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.posterButton:focus-visible,
+.infoButton:focus-visible {
+  outline: 2px solid var(--card-brass);
+  outline-offset: 2px;
+}
+
+/* Poster area */
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background-color: #111114;
+}
+
+.posterButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.card:hover .poster img {
+  transform: scale(1.04);
+}
+
+/* Save / saved button (top-right of the poster) */
+.saveButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  background-color: rgba(9, 9, 11, 0.6);
+  color: #f5f3ee;
+  opacity: 0;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .saveButton {
+  opacity: 1;
+}
+
+.saveButton:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(9, 9, 11, 0.85);
+}
+
+.saveButton:focus-visible {
+  opacity: 1;
+  outline: 2px solid #e2b466;
+  outline-offset: 2px;
+}
+
+.saved,
+.saved:hover {
+  border-color: rgba(226, 180, 102, 0.6);
+  background-color: rgba(9, 9, 11, 0.8);
+  color: #e2b466;
+  opacity: 1;
+}
+
+.saveIcon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Title + meta below the poster */
+.infoButton {
+  margin-top: 14px;
+  text-align: left;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display, "Fraunces", Georgia, "Times New Roman", serif);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--card-ink);
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .title {
+  color: var(--card-brass);
+}
+
+.rating {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-brass);
+}
+
+.starIcon {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.meta {
+  margin: 4px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--card-muted);
+}
+
+.separator {
+  margin: 0 6px;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}

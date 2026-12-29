@@ -1,0 +1,381 @@
+/*
+  Split auth page: film photo on the left (desktop only), form on the right.
+  Light theme by default, dark theme when <html> has the "dark" class.
+*/
+.page {
+  --al-bg: #f8f7f4;
+  --al-ink: #141416;
+  --al-muted: #5c5c64;
+  --al-faint: rgba(92, 92, 100, 0.75);
+  --al-brass: #a67524;
+  --al-surface: #ffffff;
+  --al-line: rgba(0, 0, 0, 0.08);
+  --al-chip-border: rgba(0, 0, 0, 0.12);
+  --al-chip-border-hover: rgba(0, 0, 0, 0.25);
+  --al-chip-bg-hover: #f0eee9;
+  --al-switch-border: rgba(0, 0, 0, 0.1);
+  --al-tab-active-bg: #141416;
+  --al-tab-active-fg: #f8f7f4;
+  --al-underline: rgba(0, 0, 0, 0.25);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--al-bg);
+  color: var(--al-ink);
+  font-family: var(--font-sans, "DM Sans", system-ui, -apple-system, sans-serif);
+}
+
+:global(.dark) .page {
+  --al-bg: #09090b;
+  --al-ink: #f5f3ee;
+  --al-muted: #a1a1aa;
+  --al-faint: rgba(161, 161, 170, 0.7);
+  --al-brass: #e2b466;
+  --al-surface: #111114;
+  --al-line: rgba(255, 255, 255, 0.08);
+  --al-chip-border: rgba(255, 255, 255, 0.15);
+  --al-chip-border-hover: rgba(255, 255, 255, 0.3);
+  --al-chip-bg-hover: #111114;
+  --al-switch-border: rgba(255, 255, 255, 0.1);
+  --al-tab-active-bg: #f5f3ee;
+  --al-tab-active-fg: #09090b;
+  --al-underline: rgba(255, 255, 255, 0.3);
+}
+
+.display {
+  font-family: var(--font-display, "Fraunces", Georgia, "Times New Roman", serif);
+}
+
+/* ───────────── Left photo panel ───────────── */
+.aside {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  border-right: 1px solid var(--al-line);
+  background-color: #09090b;
+}
+
+.asideImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.asideShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.95),
+    rgba(9, 9, 11, 0.35),
+    rgba(9, 9, 11, 0.65)
+  );
+}
+
+.asideTop,
+.asideBottom {
+  position: relative;
+  z-index: 10;
+  padding: 40px;
+}
+
+.asideBottom {
+  max-width: 512px;
+}
+
+.asideBrand {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #f5f3ee;
+  text-decoration: none;
+}
+
+.asideBrand:focus-visible {
+  outline: 2px solid #e2b466;
+  outline-offset: 4px;
+}
+
+.quote {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.375;
+  font-style: italic;
+  color: rgba(245, 243, 238, 0.95);
+  text-wrap: balance;
+}
+
+.quoteRule {
+  width: 40px;
+  height: 1px;
+  margin-top: 20px;
+  background-color: rgba(226, 180, 102, 0.7);
+}
+
+.filmTitle {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #f5f3ee;
+}
+
+.filmCredit {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(245, 243, 238, 0.7);
+}
+
+/* ───────────── Right form panel ───────────── */
+.main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 32px 24px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mobileBrand {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--al-ink);
+  text-decoration: none;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--al-muted);
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.backLink:hover {
+  color: var(--al-ink);
+}
+
+.mobileBrand:focus-visible,
+.backLink:focus-visible,
+.switchLink:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--al-brass);
+  outline-offset: 4px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.themeButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--al-chip-border);
+  border-radius: 9999px;
+  background-color: var(--al-surface);
+  color: var(--al-ink);
+  cursor: pointer;
+  transition:
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.themeButton:hover {
+  border-color: var(--al-chip-border-hover);
+  background-color: var(--al-chip-bg-hover);
+}
+
+.themeButton:focus-visible {
+  outline: 2px solid var(--al-brass);
+  outline-offset: 2px;
+}
+
+/* Sign In | Register pill switch */
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--al-switch-border);
+  border-radius: 9999px;
+  background-color: var(--al-surface);
+}
+
+.tab {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--al-muted);
+  text-decoration: none;
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab:hover {
+  color: var(--al-ink);
+}
+
+.tabActive,
+.tabActive:hover {
+  background-color: var(--al-tab-active-bg);
+  color: var(--al-tab-active-fg);
+}
+
+/* Centered content column */
+.content {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--al-brass);
+}
+
+.heading {
+  margin: 8px 0 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--al-ink);
+}
+
+.subheading {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.625;
+  color: var(--al-muted);
+}
+
+.switchLine {
+  margin: 32px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--al-muted);
+}
+
+.switchLink {
+  font-weight: 500;
+  color: var(--al-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--al-underline);
+  text-underline-offset: 4px;
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switchLink:hover {
+  color: var(--al-brass);
+  text-decoration-color: var(--al-brass);
+}
+
+.copyright {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--al-faint);
+}
+
+/* ───────────── Breakpoints ───────────── */
+@media (min-width: 640px) {
+  .main {
+    padding: 32px 40px;
+  }
+
+  .heading {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .main {
+    padding: 32px 56px;
+  }
+
+  .mobileBrand {
+    display: none;
+  }
+
+  .copyright {
+    text-align: left;
+  }
+}
+
+@media (min-width: 1280px) {
+  .asideTop,
+  .asideBottom {
+    padding: 48px;
+  }
+
+  .quote {
+    font-size: 30px;
+  }
+
+  .main {
+    padding: 32px 80px;
+  }
+}

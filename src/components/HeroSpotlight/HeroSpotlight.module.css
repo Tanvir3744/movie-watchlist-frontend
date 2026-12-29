@@ -1,0 +1,437 @@
+/*
+  Full-bleed featured-film carousel. Always dark (light text over a photo),
+  in both themes.
+*/
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #09090b;
+  color: #f5f3ee;
+}
+
+:global(.dark) .hero {
+  border-bottom-color: transparent;
+}
+
+.swiper {
+  width: 100%;
+  height: 82vh;
+  min-height: 580px;
+  max-height: 820px;
+}
+
+/* ───────────── Slide ───────────── */
+.slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Shown when a movie has no poster */
+  background-image: linear-gradient(145deg, #1c160c, #09090b);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Contrast scrims so the text stays readable on any photo */
+.scrimSide,
+.scrimBottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scrimSide {
+  background-image: linear-gradient(
+    to right,
+    rgba(9, 9, 11, 0.95),
+    rgba(9, 9, 11, 0.6),
+    transparent
+  );
+}
+
+.scrimBottom {
+  background-image: linear-gradient(
+    to top,
+    #09090b,
+    rgba(9, 9, 11, 0.3),
+    rgba(9, 9, 11, 0.4)
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-width: 1380px;
+  height: 100%;
+  margin: 0 auto;
+  /* Extra bottom space on small screens = room for the carousel controls */
+  padding: 112px 20px 104px;
+}
+
+.copy {
+  max-width: 672px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: #e2b466;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(245, 243, 238, 0.85);
+}
+
+.dot {
+  color: rgba(245, 243, 238, 0.35);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display, "Fraunces", Georgia, "Times New Roman", serif);
+  font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+  line-height: 1.03;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #f5f3ee;
+  text-wrap: balance;
+}
+
+.logline {
+  display: -webkit-box;
+  max-width: 576px;
+  margin: 16px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: 16px;
+  line-height: 1.625;
+  color: rgba(245, 243, 238, 0.82);
+}
+
+.credit {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #a1a1aa;
+}
+
+.credit span {
+  color: rgba(245, 243, 238, 0.9);
+}
+
+/* ───────────── Buttons ───────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  border-radius: 9999px;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button:focus-visible {
+  outline: 2px solid #e2b466;
+  outline-offset: 2px;
+}
+
+.primary {
+  gap: 10px;
+  padding: 0 28px;
+  border: 0;
+  background-color: #f5f3ee;
+  font-weight: 600;
+  color: #09090b;
+}
+
+.primary:hover {
+  background-color: #ffffff;
+  transform: scale(1.02);
+}
+
+.secondary {
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.06);
+  font-weight: 500;
+  color: #f5f3ee;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.secondary:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.save {
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: transparent;
+  font-weight: 500;
+  color: rgba(245, 243, 238, 0.85);
+}
+
+.save:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #f5f3ee;
+}
+
+.saved,
+.saved:hover {
+  border-color: rgba(226, 180, 102, 0.6);
+  background-color: rgba(226, 180, 102, 0.14);
+  color: #e2b466;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.playIcon {
+  fill: currentColor;
+}
+
+/* ───────────── Carousel controls ───────────── */
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.controlsInner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  max-width: 1380px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  position: relative;
+  overflow: hidden;
+  width: 12px;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition:
+    width 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar:hover {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.bar:focus-visible {
+  outline: 2px solid #e2b466;
+  outline-offset: 2px;
+}
+
+.barActive,
+.barActive:hover {
+  width: 36px;
+  background-color: rgba(226, 180, 102, 0.35);
+}
+
+/* Fills up while autoplay counts down (full when autoplay is off) */
+.barFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #e2b466;
+  transform: scaleX(var(--hero-progress, 1));
+  transform-origin: left center;
+}
+
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #f5f3ee;
+  cursor: pointer;
+  transition:
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arrow:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid #e2b466;
+  outline-offset: 2px;
+}
+
+/* ───────────── Active-slide motion ───────────── */
+:global(.swiper-slide-active) .image {
+  animation: heroZoom 8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:global(.swiper-slide-active) .copy > * {
+  animation: heroRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:global(.swiper-slide-active) .copy > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+:global(.swiper-slide-active) .copy > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+:global(.swiper-slide-active) .copy > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+:global(.swiper-slide-active) .copy > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ───────────── Breakpoints ───────────── */
+@media (min-width: 640px) {
+  .content {
+    padding: 112px 32px 120px;
+  }
+
+  .controlsInner {
+    padding: 0 32px 64px;
+  }
+
+  .meta {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .logline {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: text bottom-left, controls bottom-right */
+  .content {
+    padding: 112px 48px 80px;
+  }
+
+  .controlsInner {
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.swiper-slide-active) .image,
+  :global(.swiper-slide-active) .copy > * {
+    animation: none;
+  }
+}
