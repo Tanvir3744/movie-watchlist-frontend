@@ -3,18 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { Bookmark, Menu, Moon, Sun, X } from "lucide-react";
 import styles from "./Navbar.module.css";
 
-/**
- * Fixed top navigation bar.
- *
- * Props:
- *  - theme:              "light" | "dark"
- *  - onToggleTheme:      () => void
- *  - watchlistCount:     number shown on the Watchlist pill
- *  - onSelectGenreLink:  optional, called when "Genres" is clicked
- *                        (e.g. reset the genre filter to "All")
- *  - transparentAtTop:   on Home, show the transparent header over the
- *                        dark hero until the user scrolls (default true)
- */
+
 function Navbar({
   theme = "dark",
   onToggleTheme,

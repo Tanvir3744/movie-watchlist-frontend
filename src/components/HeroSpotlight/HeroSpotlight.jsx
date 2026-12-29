@@ -6,7 +6,7 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import styles from "./HeroSpotlight.module.css";
 
-const AUTOPLAY_DELAY = 7000;
+const AUTOPLAY_DELAY = 5000;
 
 function formatRuntime(minutes) {
   const hours = Math.floor(minutes / 60);
