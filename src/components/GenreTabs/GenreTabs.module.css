@@ -1,0 +1,97 @@
+/* Horizontal pill tabs; scrolls sideways on small screens */
+.tabs {
+  --gt-active-bg: #141416;
+  --gt-active-fg: #f8f7f4;
+  --gt-active-count: rgba(248, 247, 244, 0.7);
+  --gt-bg: #ffffff;
+  --gt-fg: #5c5c64;
+  --gt-fg-hover: #141416;
+  --gt-border: rgba(0, 0, 0, 0.1);
+  --gt-border-hover: rgba(0, 0, 0, 0.25);
+  --gt-count: rgba(92, 92, 100, 0.8);
+  --gt-brass: #a67524;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  font-family: var(--font-sans, "DM Sans", system-ui, -apple-system, sans-serif);
+  scrollbar-width: none; /* Firefox */
+}
+
+.tabs::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+:global(.dark) .tabs {
+  --gt-active-bg: #f5f3ee;
+  --gt-active-fg: #09090b;
+  --gt-active-count: rgba(9, 9, 11, 0.65);
+  --gt-bg: #111114;
+  --gt-fg: rgba(245, 243, 238, 0.78);
+  --gt-fg-hover: #f5f3ee;
+  --gt-border: rgba(255, 255, 255, 0.1);
+  --gt-border-hover: rgba(255, 255, 255, 0.25);
+  --gt-count: #a1a1aa;
+  --gt-brass: #e2b466;
+}
+
+.tab {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--gt-border);
+  border-radius: 9999px;
+  background-color: var(--gt-bg);
+  white-space: nowrap;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--gt-fg);
+  cursor: pointer;
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab:hover {
+  border-color: var(--gt-border-hover);
+  color: var(--gt-fg-hover);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--gt-brass);
+  outline-offset: 2px;
+}
+
+.count {
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-count);
+}
+
+.active,
+.active:hover {
+  border-color: var(--gt-active-bg);
+  background-color: var(--gt-active-bg);
+  color: var(--gt-active-fg);
+}
+
+.active .count {
+  color: var(--gt-active-count);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { Bookmark, Menu, Moon, Sun, X } from "lucide-react";
+import { Bookmark, LogOut, Menu, Moon, Sun, X } from "lucide-react";
+import { useAuth } from "../../context/authContext";
 import styles from "./Navbar.module.css";
 
 
@@ -15,6 +16,8 @@ function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { user, checking, logout } = useAuth();
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const isHome = pathname === "/";
   const isWatchlist = pathname === "/watchlist";
@@ -80,12 +83,36 @@ function Navbar({
     }
   };
 
+  // Ends the session on the server, then goes Home.
+  // The watchlist clears by itself, because WatchlistProvider reads `user`.
+  const handleLogout = async () => {
+    closeMenu();
+    setLoggingOut(true);
+    try {
+      await logout();
+    } catch {
+      // logout() already cleared the user on screen, so nothing else to do
+    } finally {
+      setLoggingOut(false);
+      navigate("/");
+    }
+  };
+
+  // Guests see Sign In / Register. While /me is still answering (checking), show neither,
+  // so the links don't flash before switching to Log Out.
+  const showGuestLinks = !checking && !user;
+  const showLogout = !checking && Boolean(user);
+
   const mobileItems = [
     { label: "Trending", to: "/#trending", onClick: (e) => goToSection(e, "trending") },
     { label: "Genres", to: "/#genres", onClick: (e) => goToSection(e, "genres") },
     { label: "Watchlist", to: "/watchlist", badge: watchlistCount, onClick: closeMenu },
-    { label: "Sign In", to: "/login", onClick: closeMenu },
-    { label: "Register", to: "/register", onClick: closeMenu },
+    ...(showGuestLinks
+      ? [
+          { label: "Sign In", to: "/login", onClick: closeMenu },
+          { label: "Register", to: "/register", onClick: closeMenu },
+        ]
+      : []),
   ];
 
   return (
@@ -115,12 +142,16 @@ function Navbar({
             >
               Genres
             </a>
-            <Link to="/login" className={styles.navLink}>
-              Sign In
-            </Link>
-            <Link to="/register" className={styles.navLink}>
-              Register
-            </Link>
+            {showGuestLinks && (
+              <>
+                <Link to="/login" className={styles.navLink}>
+                  Sign In
+                </Link>
+                <Link to="/register" className={styles.navLink}>
+                  Register
+                </Link>
+              </>
+            )}
           </nav>
 
           {/* Theme switch + Watchlist + mobile menu button */}
@@ -152,6 +183,22 @@ function Navbar({
               <span className={styles.watchlistLabel}>Watchlist</span>
               <span className={styles.count}>{watchlistCount}</span>
             </Link>
+
+            {/* Log Out: ghost pill beside Watchlist (from 640px; phones use the menu) */}
+            {showLogout && (
+              <>
+                <span className={styles.divider} aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className={`${styles.chip} ${styles.logout}`}
+                >
+                  <LogOut className={styles.logoutIcon} aria-hidden="true" />
+                  <span>{loggingOut ? "Logging out…" : "Log Out"}</span>
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -207,6 +254,21 @@ function Navbar({
                 )}
               </Link>
             ))}
+            {showLogout && (
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                style={{
+                  transitionDelay: mobileMenuOpen ? `${mobileItems.length * 35}ms` : "0ms",
+                }}
+                className={`${styles.mobileItem} ${styles.mobileLogout}`}
+              >
+                <span>{loggingOut ? "Logging out…" : "Log Out"}</span>
+                <LogOut className={styles.logoutIcon} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </nav>
       </div>

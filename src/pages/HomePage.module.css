@@ -15,6 +15,49 @@
   padding: 32px 20px;
 }
 
+/* "Browse by Genre" section: heading + tabs above the grid */
+.browse {
+  --hp-ink: #141416;
+  --hp-brass: #a67524;
+
+  scroll-margin-top: 64px; /* so the fixed Navbar doesn't cover the heading */
+}
+
+:global(.dark) .browse {
+  --hp-ink: #f5f3ee;
+  --hp-brass: #e2b466;
+}
+
+.browseHeader {
+  box-sizing: border-box;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 48px 20px 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hp-brass);
+}
+
+.heading {
+  margin: 8px 0 0;
+  font-family: var(--font-display, "Fraunces", Georgia, serif);
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--hp-ink);
+}
+
+.tabs {
+  margin-top: 20px;
+}
+
 .message {
   max-width: 1380px;
   margin: 0 auto;
@@ -31,6 +74,14 @@
   .message {
     padding: 32px;
   }
+
+  .browseHeader {
+    padding: 56px 32px 0;
+  }
+
+  .heading {
+    font-size: 36px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -41,5 +92,9 @@
 
   .message {
     padding: 32px 48px;
+  }
+
+  .browseHeader {
+    padding: 64px 48px 0;
   }
 }
