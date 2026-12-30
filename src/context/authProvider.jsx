@@ -25,8 +25,11 @@ function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await authService.logout();
-    setUser(null);
+    try {
+      await authService.logout();       // server deletes the session + clears the cookie
+    } finally {
+      setUser(null);                    // log out on screen even if the session had already expired (401)
+    }
   };
 
   return (
