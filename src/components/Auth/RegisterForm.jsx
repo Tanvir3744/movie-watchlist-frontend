@@ -2,19 +2,7 @@ import { AlertCircle } from "lucide-react";
 import AuthField from "./AuthField.jsx";
 import styles from "./AuthForm.module.css";
 
-/**
- * Register form (design only, no logic).
- *
- * Field names match the backend's POST /api/auth/register body
- * (username, email, password). confirmPassword and terms are front-end only.
- *
- * Props, for wiring it up:
- *  - onSubmit:      form submit handler (e.g. handleSubmit(onRegister) from react-hook-form)
- *  - getFieldProps: (name) => props for that input, e.g. `register` from react-hook-form
- *  - errors:        { username, email, password, confirmPassword, terms } — strings or { message }
- *  - formError:     server error shown in a banner (e.g. "user with this email already exists")
- *  - isSubmitting:  disables the form and shows a spinner on the button
- */
+
 function RegisterForm({
   onSubmit,
   getFieldProps = () => ({}),
