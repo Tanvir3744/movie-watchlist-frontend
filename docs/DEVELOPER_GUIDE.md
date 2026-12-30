@@ -1,4 +1,4 @@
-# Marquee: Developer Guide
+# Cine Planet: Developer Guide
 
 Marquee is the React frontend for a movie-watchlist backend. You can browse films, filter them by genre, create an account, log in, and save films to a personal watchlist.
 

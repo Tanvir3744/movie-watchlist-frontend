@@ -123,7 +123,7 @@ function Navbar({
         <div className={styles.inner}>
           {/* Brand */}
           <Link to="/" onClick={goHome} className={styles.brand}>
-            Marquee
+            Cine Planet
           </Link>
 
           {/* Desktop links */}
